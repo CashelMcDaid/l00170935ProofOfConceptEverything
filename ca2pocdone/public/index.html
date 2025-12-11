@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>AI Football Scout  PoC</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <h1>AI Football Scout Proof of Concept</h1>
+
+  <div id="loginBar">
+    <form id="loginForm" style="display:inline;">
+      <span>Login:</span>
+      <input id="loginUsername" type="text" placeholder="username" />
+      <input id="loginPassword" type="password" placeholder="password" />
+      <button id="loginButton" type="submit">Login</button>
+      <span id="loginStatus">Not logged in</span>
+    </form>
+    <button id="logoutBtn" style="display:none;">Logout</button>
+
+    <span class="view-toggle">
+      View:
+      <button id="viewAllBtn">All Players</button>
+      <button id="viewFavBtn">Favourites</button>
+      <button id="viewStandBtn">Standings</button>
+    </span>
+  </div>
+
+  <!-- Controls only for players view -->
+  <div id="controls">
+    <label>Target role:</label>
+    <select id="roleSelect">
+      <option value="Any">Any</option>
+      <option value="Attacker">Attacker</option>
+      <option value="Midfielder">Midfielder</option>
+      <option value="Defender">Defender</option>
+      <option value="Goalkeeper">Goalkeeper</option>
+    </select>
+
+    <label style="margin-left:20px;">Defensive weighting:</label>
+    <input id="defenceSlider" type="range" min="0" max="100" value="50" />
+    <span id="defenceValue">50%</span>
+  </div>
+
+  <!-- Player Table -->
+  <div id="playersView">
+    <table id="playersTable">
+      <thead>
+        <tr>
+          <th data-sort="name">Player</th>
+          <th data-sort="team">Team</th>
+          <th data-sort="position">Pos</th>
+          <th data-sort="heightCm">Height</th>
+          <th data-sort="finishingScore">Finishing</th>
+          <th>Conv</th>
+          <th data-sort="passingScore">Passing</th>
+          <th data-sort="aerialScore">Aerial</th>
+          <th data-sort="interceptionsScore">Inter</th>
+          <th data-sort="overallScore">Overall</th>
+          <th>★</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody id="playerTable"></tbody>
+    </table>
+    <div id="noDataMessage" style="display:none;">No matching players.</div>
+  </div>
+
+  <!-- Standings View -->
+  <div id="standingsView" style="display:none;">
+    <h3>Premier League Standings</h3>
+    <table id="standingsTable">
+      <thead>
+        <tr>
+          <th>Pos</th>
+          <th>Team</th>
+          <th>Played</th>
+          <th>GF</th>
+          <th>GA</th>
+        </tr>
+      </thead>
+      <tbody id="standingsBody"></tbody>
+    </table>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
